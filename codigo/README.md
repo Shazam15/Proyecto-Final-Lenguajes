@@ -185,6 +185,25 @@ Códigos de salida: 0 sin errores, 1 con errores (léxicos, sintácticos o semá
 Los nodos del árbol, sus campos y la impresión `formatear_ast` están en `ast_nodos.py`;
 la explicación completa, en [`../documentacion/AST.md`](../documentacion/AST.md).
 
+## El intérprete (`interprete.py`)
+
+`main.py` llama a `ejecutar(arbol)` en la segunda pasada, después de validar el mismo AST con `semantica.py`. Cada llamada crea una partida nueva y muestra el estado inicial y el estado después de cada comando ejecutado: día, kilómetros, salud, energía, dinero y comida.
+
+El intérprete evalúa expresiones y variables, recorre bloques `BEGIN/END`, ejecuta la rama elegida de `IF/ELSE` y repite el cuerpo de `REPEAT`. El recorrido termina al llegar a 30 km o al caer la salud a 0. Si agota las instrucciones antes de cualquiera de esos resultados, informa que la partida quedó incompleta.
+
+`ejecutar(arbol)` devuelve `0` cuando la simulación concluye, incluso si la partida termina en derrota. Si ocurre un error de ejecución, como división entre cero o falta de recursos para comprar o comer, imprime un diagnóstico con línea y columna y devuelve `1`.
+
+Desde `codigo/`:
+
+```sh
+python3 main.py ../pruebas/validos/01_basico.dsl
+python3 main.py ../pruebas/validos/05_derrota.dsl
+python3 main.py ../pruebas/invalidos/04_semantica_tipos.dsl
+```
+
+Consulta los diez casos y sus salidas en la [sección de pruebas de P5](../documentacion/Pruebas_P5.md).
+
+
 ## Archivos
 
 | Archivo | Responsable | Contenido |
