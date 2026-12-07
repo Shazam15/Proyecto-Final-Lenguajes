@@ -118,9 +118,11 @@ decisión se registra en la bitácora.**
 3. **Adaptación de la Parte 3:** P3 entregó su parte por archivo, con otros nombres de tokens y nodos, porque no tenía
    los módulos del equipo. Se adaptó a la interfaz del README y se conservó su diseño (`documentacion/AST.md`, sección 5).
    De esa integración salió la interfaz `semantica.analizar(arbol)` / `interprete.ejecutar(arbol)`, que se agregó al README.
-4. **Más IA de lo planificado en las partes 1 a 4:** el lexer, el parser, la integración de la Parte 3 y la semántica
-   (`semantica.py` y `test_semantica.py`) se hicieron con borradores de IA (Claude Code en P1–P3 y Gemini / Antigravity
-   en P4), también en subtareas marcadas en rojo, como el diseño de la gramática y las validaciones del dominio. Se
+4. **Más IA de lo planificado en las cinco partes:** el lexer, el parser, la integración de la Parte 3, la semántica
+   (`semantica.py` y `test_semantica.py`) y el intérprete con los diez programas de prueba se hicieron con borradores
+   de IA: Claude Code en P1–P3, Gemini / Antigravity en P4 y ChatGPT en P5 (`DDR_P5_simulacion.md`, P5-01 y P5-02).
+   Esto incluye subtareas marcadas en rojo, como el diseño de la gramática y las validaciones del dominio. Se
    compensó con pruebas automáticas (96 pruebas unitarias), contrapruebas (por ejemplo, quitar la tabla de precedencia
-   o el `ENDIF` para ver aparecer los conflictos, y auditar negativos `UnOp('-')` en P4) y entradas de bitácora por cada
-   decisión, con su alternativa y su verificación. [PENDIENTE: P5 confirma cómo usó la IA en su parte.]
+   o el `ENDIF` para ver aparecer los conflictos, y auditar negativos `UnOp('-')` en P4), las salidas y códigos de
+   retorno de los diez programas (`Pruebas_P5.md`) y entradas de bitácora por cada decisión, con su alternativa y
+   su verificación.
