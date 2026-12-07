@@ -1,4 +1,4 @@
-# Bitácora DDR de P4 · Semántica
+# Bitácora DDR: entradas de P4 (semántica)
 
 Registro de decisiones de diseño de la Parte 4 (`codigo/semantica.py` y `codigo/test_semantica.py`).
 

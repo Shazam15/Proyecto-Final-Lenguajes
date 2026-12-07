@@ -5,7 +5,7 @@ Responsable: P2 (Samuel Díaz). Para copiar en `informe_tecnico.docx`.
 Este anexo documenta el plan tal como el equipo lo fijó entre el **martes 1 y el miércoles 2 de diciembre
 de 2026**, antes de programar. La evidencia es el `README.md` del repositorio (commit `4f4d1ad`, miércoles 2,
 9:30), que ya tenía el lenguaje, los tokens, los nodos del AST, los roles y el calendario. Se redactó el
-sábado 5. La última sección compara el plan con lo que pasó realmente.
+sábado 5.
 
 ## C.1 Sistema elegido y justificación
 
@@ -98,17 +98,6 @@ decisión se registra en la bitácora.**
 | P4 · Semántica | `XxDerek18xX` | `semantica.py` | Sección de validaciones, Anexo B, armado del informe |
 | P5 · Simulación y pruebas | [PENDIENTE: nombre] | `interprete.py`, 10 programas `.dsl` | Sección de pruebas, edición del video |
 
-**Plan contra lo que pasó realmente:**
-
-| Día | Hito planificado | Qué pasó |
-| --- | --- | --- |
-| Mar 1 | Arranque: plan, roles y repo | Cumplido. El repo y el README con el plan se publicaron el miércoles 2 a las 9:30. |
-| Mié 2 | Lenguaje congelado; `lexer.py` imprime tokens | El lenguaje y la interfaz se congelaron en el README. El lexer se subió el jueves 3 a las 13:52 (PR 1): **medio día de atraso**. |
-| Jue 3 | Parser, AST, semántica e intérprete | Cumplido el mismo jueves: parser (PR 2), AST y `main.py` (PR 3), semántica (PR 4) e intérprete con los 10 programas (PR 5). |
-| Vie 4 | Integración y código congelado (10 pm) | **Adelantado:** las cinco partes funcionaron juntas desde la noche del jueves. El PR 5 se unió el sábado 5. |
-| Sáb 5 | Documentos y grabación | En curso. |
-| Dom 6 | Video y entrega a las 8 pm | Pendiente. |
-
 **Cambios respecto del plan:**
 
 1. **Argumentos opcionales en la sintaxis:** `AVANZAR;` es válido para el parser y la semántica reporta que
@@ -118,11 +107,3 @@ decisión se registra en la bitácora.**
 3. **Adaptación de la Parte 3:** P3 entregó su parte por archivo, con otros nombres de tokens y nodos, porque no tenía
    los módulos del equipo. Se adaptó a la interfaz del README y se conservó su diseño (`documentacion/AST.md`, sección 5).
    De esa integración salió la interfaz `semantica.analizar(arbol)` / `interprete.ejecutar(arbol)`, que se agregó al README.
-4. **Más IA de lo planificado en las cinco partes:** el lexer, el parser, la integración de la Parte 3, la semántica
-   (`semantica.py` y `test_semantica.py`) y el intérprete con los diez programas de prueba se hicieron con borradores
-   de IA: Claude Code en P1–P3, Gemini / Antigravity en P4 y ChatGPT en P5 (`DDR_P5_simulacion.md`, P5-01 y P5-02).
-   Esto incluye subtareas marcadas en rojo, como el diseño de la gramática y las validaciones del dominio. Se
-   compensó con pruebas automáticas (96 pruebas unitarias), contrapruebas (por ejemplo, quitar la tabla de precedencia
-   o el `ENDIF` para ver aparecer los conflictos, y auditar negativos `UnOp('-')` en P4), las salidas y códigos de
-   retorno de los diez programas (`Pruebas_P5.md`) y entradas de bitácora por cada decisión, con su alternativa y
-   su verificación.

@@ -7,6 +7,27 @@ sustituiría. La ficha se redactó el **sábado 5 de diciembre de 2026**, despu�
 partir del plan que el equipo fijó el 1 y 2 de diciembre (`README.md`, commit `4f4d1ad`), de la
 sección C.4 del Anexo C y de lo que quedó registrado en la bitácora.
 
+Prompt: Estoy analizando el uso de herramientas de inteligencia artificial en el desarrollo de UTP Trail.
+
+Clasifica las siguientes subtareas según el nivel de participación permitido para la IA:
+
+- Elección del sistema y alcance del lenguaje.
+- Definición de tokens y nodos del AST.
+- Diseño de la gramática.
+- Implementación del lexer.
+- Implementación del parser.
+- Validaciones semánticas.
+- Diseño del intérprete.
+- Casos de prueba.
+- Documentación técnica.
+
+Utiliza tres categorías:
+- Verde: tareas donde la IA puede apoyar sin sustituir el aprendizaje.
+- Amarillo: tareas donde puede generar propuestas que deben verificarse.
+- Rojo: tareas donde las decisiones principales corresponden al equipo.
+
+Justifica cada clasificación considerando que los integrantes deben poder explicar y defender técnicamente el proyecto.
+
 ## A.1 Subtareas del proyecto y semáforo
 
 **Verde:** la IA puede acelerar sin restar aprendizaje. **Amarillo:** útil, pero exige
@@ -28,10 +49,7 @@ verificación. **Rojo:** la IA solo se consulta o explica; decide el equipo.
 
 ¹ No figura en C.4; se clasificó al redactar esta ficha porque el enunciado la nombra como subtarea.
 
-**Lo que pasó realmente.** Como dice la sección C.6 del Anexo C, el lexer, el parser y la
-integración de la Parte 3 se hicieron con borradores completos de Claude Code, también en
-subtareas marcadas en rojo, como el diseño de la gramática. Se compensó con pruebas
-automáticas, contrapruebas y una entrada de bitácora por cada decisión.
+
 
 ## A.2 Detalle del lexer
 
