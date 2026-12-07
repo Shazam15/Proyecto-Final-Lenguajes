@@ -1,21 +1,87 @@
-# Bitácora de decisiones de P5
+# Bitácora DDR: entradas de P2 (simulación)
 
-Registro retrospectivo basado en el código del commit `d92bc51` y en las ejecuciones guardadas. El commit está fechado el 3 de diciembre de 2026. La fecha exacta de cada decisión y los prompts históricos quedan pendientes de confirmación.
+## Diseño del intérprete
 
-## P5-01 · Ejecutar sobre el AST validado
+Estoy desarrollando el intérprete de UTP Trail. El parser ya genera un AST y la fase semántica valida el programa antes de ejecutarlo.
 
-- **Decisión.** Hacer que `main.py` ejecute el mismo AST tras la validación semántica y que el intérprete mantenga el estado de una partida por ejecución.
-- **Alternativas.** Interpretar el texto DSL en una segunda lectura o ejecutar los comandos conforme el parser reconoce cada regla.
-- **Criterio.** Reutilizar los nodos acordados por el equipo y evitar cambios en el estado del juego si el programa contiene errores previos.
-- **Uso de IA.** ChatGPT implementó la P5 en la rama `p5-simulacion`. La implementación separa el recorrido del AST, la evaluación de expresiones y los efectos de los comandos. Prompt original pendiente de recuperar.
-- **Verificación.** La salida de `03_condicional.dsl` muestra la rama ejecutada y la de `04_semantica_tipos.dsl` se detiene con tres diagnósticos, antes de mostrar el estado inicial.
-- **Evaluación del resultado.** La evidencia coincide con el comportamiento esperado en esos casos.
+Necesito diseñar el funcionamiento del intérprete.
 
-## P5-02 · Comprobar resultados de partida y errores del lenguaje
+El juego administra:
+- Salud.
+- Energía.
+- Dinero.
+- Comida.
+- Distancia recorrida.
+- Día actual.
 
-- **Decisión.** Mantener cinco programas válidos y cinco inválidos, con la salida capturada y el código de retorno registrado por caso.
-- **Alternativas.** Probar solo una partida que gana o depender exclusivamente de la suite unitaria.
-- **Criterio.** Cubrir recorridos completos por el punto de entrada, incluidas la derrota, la partida incompleta y las tres fases que pueden rechazar un programa.
-- **Uso de IA.** ChatGPT preparó los casos y la evidencia de ejecución. Prompt original pendiente de recuperar.
-- **Verificación.** Las salidas guardadas muestran código `0` con salud en cero para `05_derrota.dsl` y código `1` con cinco diagnósticos para `05_semantica_limites.dsl`. La [sección de pruebas](Pruebas_P5.md) reúne las diez capturas.
-- **Evaluación del resultado.** Los registros distinguen correctamente una derrota dentro del juego de un rechazo del programa.
+Los comandos incluyen AVANZAR, DESCANSAR, COMER, COMPRAR, TRABAJAR, EVENTO, MOSTRAR y ESTADO.
+
+Analiza cómo separar:
+1. El recorrido de los nodos del AST.
+2. La evaluación de expresiones.
+3. La ejecución de comandos.
+4. La modificación del estado del juego.
+5. La detección de victoria o derrota.
+
+Primero describe la arquitectura y las responsabilidades de cada componente. Después presenta una implementación por partes que respete los nodos existentes.
+
+## Evaluación de expresiones y estructuras de control
+
+Revisa cómo debería evaluar el intérprete las expresiones y estructuras de control de UTP Trail.
+
+Quiero comprobar el comportamiento de:
+- Operaciones aritméticas.
+- Comparaciones.
+- AND, OR y NOT.
+- Condicionales IF/ELSE.
+- Ciclos REPEAT.
+- Bloques BEGIN/END.
+
+Utiliza ejemplos pequeños de programas DSL para explicar el resultado esperado de cada operación.
+
+Presta atención a los condicionales anidados y a las repeticiones. También analiza qué debe suceder cuando una partida llega a 30 km o cuando la salud llega a cero durante un ciclo.
+
+No asumas que una ejecución correcta del parser significa que la simulación también es correcta.
+
+## Diseño de programas de prueba
+
+Necesito diseñar un conjunto de programas DSL para probar la simulación de UTP Trail.
+
+Quiero cinco programas válidos y cinco inválidos.
+
+Los válidos deberían cubrir:
+- Una partida que termina en victoria.
+- Uso de variables y expresiones.
+- Condicionales.
+- Repeticiones.
+- Una derrota por agotamiento de salud.
+
+Los inválidos deberían cubrir:
+- Caracteres ilegales.
+- Cadenas sin cerrar.
+- Errores sintácticos.
+- Variables no declaradas y tipos incompatibles.
+- Argumentos ausentes, valores fuera de rango y eventos inexistentes.
+
+Para cada programa, proporciona:
+1. Objetivo de la prueba.
+2. Código DSL.
+3. Resultado esperado.
+4. Fase que debería procesarlo o rechazarlo.
+5. Condiciones que permitirían determinar si pasó o falló.
+
+No inventes resultados de ejecución. Distingue claramente entre resultados esperados y resultados realmente comprobados.
+
+## Verificación de las ejecuciones
+
+Revisa las pruebas de simulación de UTP Trail y ayúdame a verificar que las salidas coincidan con el comportamiento esperado.
+
+Para cada archivo DSL:
+- Identifica el estado inicial.
+- Sigue los comandos en el orden en que se ejecutan.
+- Calcula los cambios de salud, energía, dinero, comida, distancia y día.
+- Determina si la partida debería terminar en victoria, derrota o quedar incompleta.
+- Comprueba si el programa debería devolver código de salida 0 o 1.
+
+Si encuentras una discrepancia, señala el comando y el estado donde aparece. No cambies el resultado esperado para que coincida con una salida incorrecta.
+
