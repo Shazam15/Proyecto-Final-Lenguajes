@@ -185,6 +185,23 @@ Códigos de salida: 0 sin errores, 1 con errores (léxicos, sintácticos o semá
 Los nodos del árbol, sus campos y la impresión `formatear_ast` están en `ast_nodos.py`;
 la explicación completa, en [`../documentacion/AST.md`](../documentacion/AST.md).
 
+## La semántica (`semantica.py`)
+
+`main.py` llama a `semantica.analizar(arbol)` en la primera pasada sobre el AST antes de simular. El módulo recorre el árbol completo sin modificarlo, construye la tabla de símbolos (precargada con las variables numéricas del juego: `salud`, `energia`, `dinero`, `comida`, `km`, `dia`) y reporta **todos** los errores encontrados con el formato `[Error semántico] línea L, col C: ...`, sin imprimir nada por su cuenta.
+
+Las 4 validaciones implementadas son:
+1. **Variable no declarada:** detecta variables usadas antes de `SET` (incluyendo autodeclaraciones como `SET x = x + 1;`).
+2. **Tipos incompatibles:** verifica operandos aritméticos, relacionales, lógicos, unarios (`-`, `NOT`), condición booleana en `IF`, repeticiones enteras en `REPEAT`, argumentos numéricos y división entre cero constante.
+3. **Argumento obligatorio y positivo:** exige argumento en `AVANZAR`, `COMER`, `COMPRAR`, `TRABAJAR`, `MOSTRAR` y `EVENTO`, y rechaza valores constantes `<= 0` en comandos numéricos y `REPEAT`.
+4. **Límites del juego:** valida `EVENTO` (`TRANQUE`, `LLUVIA`, `PARCIAL`) y rangos constantes al asignar variables del juego (`salud` y `energia` de `0` a `100`, `km` de `0` a `30`, `dinero` y `comida` `>= 0`, `dia` `>= 1`).
+
+```sh
+python3 semantica.py ../pruebas/invalidos/04_semantica_tipos.dsl
+python3 -m unittest test_semantica -v
+```
+
+La especificación completa está en [`../documentacion/SEMANTICA.md`](../documentacion/SEMANTICA.md).
+
 ## El intérprete (`interprete.py`)
 
 `main.py` llama a `ejecutar(arbol)` en la segunda pasada, después de validar el mismo AST con `semantica.py`. Cada llamada crea una partida nueva y muestra el estado inicial y el estado después de cada comando ejecutado: día, kilómetros, salud, energía, dinero y comida.
@@ -219,4 +236,5 @@ Consulta los diez casos y sus salidas en la [sección de pruebas de P5](../docum
 | `main.py` | P3 | Punto de entrada: une las fases y hace las dos pasadas |
 | `test_main.py` | P3 | Pruebas de la impresión del AST y de `main.py` |
 | `semantica.py` | P4 | Validaciones semánticas |
+| `test_semantica.py` | P4 | Pruebas automáticas de la semántica |
 | `interprete.py` | P5 | Simulación |

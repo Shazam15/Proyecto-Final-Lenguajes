@@ -95,7 +95,7 @@ decisión se registra en la bitácora.**
 | P1 · Lexer y tokens + Bitácora e IA | Diego Arredondo | `lexer.py`, `run`, `ply/`, README de `codigo/` | Especificación léxica, Anexo A, bitácora y declaración de IA consolidadas |
 | P2 · Gramática y precedencia | Samuel Díaz | `parser.py` | Gramática EBNF, Anexo C |
 | P3 · AST y recorrido | [PENDIENTE: nombre] | `ast_nodos.py`, `main.py`, `--debug` | Sección del AST, Anexo D (opcional) |
-| P4 · Semántica | [PENDIENTE: nombre] | `semantica.py` | Sección de validaciones, Anexo B, armado del informe |
+| P4 · Semántica | `XxDerek18xX` | `semantica.py` | Sección de validaciones, Anexo B, armado del informe |
 | P5 · Simulación y pruebas | [PENDIENTE: nombre] | `interprete.py`, 10 programas `.dsl` | Sección de pruebas, edición del video |
 
 **Plan contra lo que pasó realmente:**
@@ -118,8 +118,9 @@ decisión se registra en la bitácora.**
 3. **Adaptación de la Parte 3:** P3 entregó su parte por archivo, con otros nombres de tokens y nodos, porque no tenía
    los módulos del equipo. Se adaptó a la interfaz del README y se conservó su diseño (`documentacion/AST.md`, sección 5).
    De esa integración salió la interfaz `semantica.analizar(arbol)` / `interprete.ejecutar(arbol)`, que se agregó al README.
-4. **Más IA de lo planificado en las partes 1 a 3:** el lexer, el parser y la integración de la Parte 3 se hicieron
-   con borradores completos de Claude Code (Claude Opus 5.5), también en subtareas marcadas en rojo, como el
-   diseño de la gramática. Se compensó con pruebas automáticas, contrapruebas (por ejemplo, quitar la tabla de
-   precedencia o el `ENDIF` para ver aparecer los conflictos) y una entrada de bitácora por cada decisión, con su
-   alternativa y su verificación. [PENDIENTE: P4 y P5 confirman cómo usaron la IA en su parte.]
+4. **Más IA de lo planificado en las partes 1 a 4:** el lexer, el parser, la integración de la Parte 3 y la semántica
+   (`semantica.py` y `test_semantica.py`) se hicieron con borradores de IA (Claude Code en P1–P3 y Gemini / Antigravity
+   en P4), también en subtareas marcadas en rojo, como el diseño de la gramática y las validaciones del dominio. Se
+   compensó con pruebas automáticas (96 pruebas unitarias), contrapruebas (por ejemplo, quitar la tabla de precedencia
+   o el `ENDIF` para ver aparecer los conflictos, y auditar negativos `UnOp('-')` en P4) y entradas de bitácora por cada
+   decisión, con su alternativa y su verificación. [PENDIENTE: P5 confirma cómo usó la IA en su parte.]
